@@ -10,7 +10,7 @@ I train computer vision models on aerial imagery and put them into production.<b
 <p>
   <a href="https://www.linkedin.com/in/alisson-pereira-ferreira/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="https://alissonpef.github.io"><img src="https://img.shields.io/badge/Portfolio-181717?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
-  <a href="http://sibgrapi.sid.inpe.br/col/sid.inpe.br/sibgrapi/2026/08.31.19.25/doc/thisInformationItemHomePage.html"><img src="https://img.shields.io/badge/Paper-SIBGRAPI_2026-B31B1B?style=for-the-badge&logo=readthedocs&logoColor=white" alt="SIBGRAPI 2026 paper" /></a>
+  <a href="https://doi.org/10.1109/sibgrapi72550.2026.11799183"><img src="https://img.shields.io/badge/Paper-IEEE_SIBGRAPI_2026-00629B?style=for-the-badge&logo=ieee&logoColor=white" alt="SIBGRAPI 2026 paper (IEEE)" /></a>
   <a href="mailto:alissonpef@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
@@ -23,7 +23,7 @@ I train computer vision models on aerial imagery and put them into production.<b
 I work at Global Drones on **computer vision** for aerial imagery. I train and evaluate **detection and segmentation** models (PyTorch, YOLO, U-Net, OpenCV), set up the **MLOps** around that training (MLflow experiment tracking, model registry and a quality gate for promoting models), run spatial analysis (GIS) on their outputs and build the Python and TypeScript APIs that run them in our products. I also build internal **LLM tools** with RAG and vector search (LangChain, ChromaDB).
 
 - 🎓 B.Sc. in Computer Engineering, UFSC (2022–2026). Academic Excellence Award for a 10.00 semester index in 2024.2
-- 📄 First author of *Optimizing UAV Spot Spraying via Adaptive Rectangular Decomposition* (**SIBGRAPI 2026**)
+- 📄 First author of [*Optimizing UAV Spot Spraying via Adaptive Rectangular Decomposition*](https://doi.org/10.1109/sibgrapi72550.2026.11799183) (**SIBGRAPI 2026**, IEEE)
 - 🌎 Portuguese (native), English (advanced)
 - 📍 Araranguá, SC, Brazil
 
