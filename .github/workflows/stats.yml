@@ -1,0 +1,49 @@
+name: Update GitHub stats
+
+on:
+  schedule: # every day at 04:00 UTC
+    - cron: "0 4 * * *"
+
+  workflow_dispatch:
+
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/stats.mjs"
+      - ".github/workflows/stats.yml"
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate stats svgs
+        env:
+          # Fine-grained PAT (All repositories): Contents, Metadata and Commit statuses (read)
+          # + Account: Followers (read). Save it as the ACCESS_TOKEN repository secret.
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          USER_NAME: ${{ github.repository_owner }}
+        run: node scripts/stats.mjs
+
+      - name: Commit
+        run: |-
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats-dark.svg assets/stats-light.svg cache/stats-cache.json
+          git diff --cached --quiet && echo "No changes to commit" || (git commit -m "chore: refresh github stats" && git push)
