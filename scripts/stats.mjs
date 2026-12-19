@@ -162,20 +162,20 @@ const S = 29,
   TOP = 0;
 const pal = {
   dark: {
-    add: "#3fb950",
-    del: "#f85149",
-    key: "#3fb950",
-    val: "#79c0ff",
-    dot: "#484f58",
     head: "#e6edf3",
+    add: "#57ab5a",
+    del: "#c95149",
+    key: "#8b949e",
+    val: "#e6edf3",
+    dot: "#30363d",
   },
   light: {
-    add: "#1a7f37",
+    head: "#1f2328",
+    add: "#2da44e",
     del: "#cf222e",
-    key: "#1a7f37",
-    val: "#0969da",
-    dot: "#afb8c1",
-    head: "#24292f",
+    key: "#57606a",
+    val: "#1f2328",
+    dot: "#d0d7de",
   },
 };
 // a "column" = ". key: ..... value", with fixed character width
@@ -191,11 +191,13 @@ for (const theme of ["dark", "light"]) {
   const H = 4 * S + 16;
   const y = (i) => TOP + S * i;
   const locVal = `${fmt(stat.add - stat.del)}`;
+  const locDiff = ` (${fmt(stat.add)}++, ${fmt(stat.del)}--)`;
+  const locDots = Math.max(2, IW - 16 - locVal.length - locDiff.length - 2);
   const rows = [
-    `<text class="i" x="${PADX}" y="${y(1)}" xml:space="preserve"><tspan fill="${p.dot}">- </tspan><tspan fill="${p.head}" font-weight="700">GitHub Stats</tspan><tspan fill="${p.dot}"> -${"—".repeat(IW - 16)}</tspan></text>`,
-    `<text class="i" x="${PADX}" y="${y(2)}" xml:space="preserve">${col(p, "Repos", `${stat.repos} {Contributed: ${stat.contrib}}`, leftW)}<tspan fill="${p.dot}"> | </tspan>${col(p, "Stars", fmt(stat.stars), rightW, "")}</text>`,
+    `<text class="i" x="${PADX}" y="${y(1)}" xml:space="preserve"><tspan fill="${p.dot}">- </tspan><tspan fill="${p.head}" font-weight="700">GitHub Stats</tspan><tspan fill="${p.dot}"> ${"—".repeat(IW - 15)}</tspan></text>`,
+    `<text class="i" x="${PADX}" y="${y(2)}" xml:space="preserve">${col(p, "Repos", `${stat.repos} (+${stat.contrib} contrib)`, leftW)}<tspan fill="${p.dot}"> | </tspan>${col(p, "Stars", fmt(stat.stars), rightW, "")}</text>`,
     `<text class="i" x="${PADX}" y="${y(3)}" xml:space="preserve">${col(p, "Commits", fmt(stat.commits), leftW)}<tspan fill="${p.dot}"> | </tspan>${col(p, "Followers", fmt(stat.followers), rightW, "")}</text>`,
-    `<text class="i" x="${PADX}" y="${y(4)}" xml:space="preserve"><tspan fill="${p.dot}">. </tspan><tspan fill="${p.key}">Lines of Code on GitHub:</tspan><tspan fill="${p.dot}"> ${".".repeat(Math.max(2, IW - 27 - fmt(stat.add - stat.del).length - ` ( ${fmt(stat.add)}++, ${fmt(stat.del)}-- )`.length))} </tspan><tspan fill="${p.val}">${locVal}</tspan><tspan fill="${p.dot}"> ( </tspan><tspan fill="${p.add}">${fmt(stat.add)}++</tspan><tspan fill="${p.dot}">, </tspan><tspan fill="${p.del}">${fmt(stat.del)}--</tspan><tspan fill="${p.dot}"> )</tspan></text>`,
+    `<text class="i" x="${PADX}" y="${y(4)}" xml:space="preserve"><tspan fill="${p.dot}">. </tspan><tspan fill="${p.key}">Lines of Code:</tspan><tspan fill="${p.dot}"> ${".".repeat(locDots)} </tspan><tspan fill="${p.val}">${locVal}</tspan><tspan fill="${p.dot}"> (</tspan><tspan fill="${p.add}">${fmt(stat.add)}++</tspan><tspan fill="${p.dot}">, </tspan><tspan fill="${p.del}">${fmt(stat.del)}--</tspan><tspan fill="${p.dot}">)</tspan></text>`,
   ];
   const W = Math.ceil(IW * ICW + PADX * 2);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="GitHub Stats"><style>text{font-family:'Fira Code','JetBrains Mono',Consolas,'DejaVu Sans Mono',monospace;white-space:pre}.i{font-size:${IFS}px}</style>\n${rows.join("\n")}\n</svg>\n`;
